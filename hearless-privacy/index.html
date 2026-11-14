@@ -29,7 +29,7 @@
 <body>
 <main>
 <h1>HearLess Privacy Policy</h1>
-<p class="date">Effective date: October 18, 2026</p>
+<p class="date">Effective date: November 15, 2026</p>
 
 <p>This policy covers <strong>HearLess: Voice to Text</strong> (package <code>com.mikao.hearless</code>), an Android app published by <strong>Mikao</strong>. HearLess turns voice messages and audio recordings into text. It adds app-specific detail to the <a href="https://ahmad782.github.io/privacy/">Mikao Apps Privacy Policy</a>, which also applies.</p>
 
@@ -43,6 +43,7 @@
 <h2 id="audio">Your audio and transcripts</h2>
 <ul>
 <li><strong>Online transcription (on by default).</strong> When you tap Transcribe, HearLess sends the audio, in pieces of up to 30 seconds, over an encrypted connection to the HearLess transcription service (a Cloudflare Worker run by us). The service passes it to a speech provider, <a href="https://groq.com/privacy-policy/">Groq</a> or <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Workers AI</a>, which runs OpenAI's Whisper model and returns the text. The audio and the text are held only in memory for that request: our service does not store or log them, and the providers process them only to produce the transcript, not to train AI. The app asks you before the first time it does this.</li>
+<li><strong>Backup: your phone's speech service.</strong> If the HearLess service cannot be reached or fails, on Android 13 and newer the app can hand the audio to the speech recogniser built into your phone (on most phones Speech Services by Google, the one behind keyboard voice typing), which needs the internet for Urdu and sends the audio to Google under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. This only happens while online transcription is switched on.</li>
 <li><strong>What the service keeps.</strong> Only a count of how many seconds of audio each installation used today, under a random installation ID created by the app (not linked to your name, phone number or advertising ID), so that free daily limits can be applied. These counts are kept for up to 30 days.</li>
 <li><strong>Fully on your device, if you prefer.</strong> Switch off <em>Online transcription</em> under Languages (or on the screen before you transcribe) and HearLess converts speech to text with a speech model stored on your phone; no audio or text is sent anywhere for this. Without an internet connection the phone does the work automatically. Live capture always runs on the phone.</li>
 <li><strong>A private copy.</strong> HearLess copies the audio you give it into its own private storage so that it can transcribe it and let you replay it next to the text. Other apps cannot read this copy. The original file in the app it came from is not changed.</li>
@@ -106,7 +107,7 @@
 <p>HearLess does not request contacts, location, storage or accessibility permissions.</p>
 
 <h2 id="sharing">Sharing and selling</h2>
-<p>Audio sent for online transcription is processed by our speech providers (Groq, Cloudflare) on our behalf and for no other purpose; we never sell or share it for advertising, and transcripts are stored only on your phone. We do not sell personal information for money. Data collected by Google AdMob for advertising may count as "sharing" or "selling" under some US state laws; you can opt out through the ad privacy options described above.</p>
+<p>Audio sent for online transcription is processed by our speech providers (Groq, Cloudflare) on our behalf and for no other purpose (or, as a backup, by your phone's own speech service, see above); we never sell or share it for advertising, and transcripts are stored only on your phone. We do not sell personal information for money. Data collected by Google AdMob for advertising may count as "sharing" or "selling" under some US state laws; you can opt out through the ad privacy options described above.</p>
 
 <h2 id="rights">Your rights</h2>
 <p>Depending on where you live, you may have the right to access, correct, delete or restrict the use of your personal data, to object, to withdraw consent, and to complain to a data protection authority. Because we do not keep your audio or transcripts on our servers, you exercise these rights over them directly in the app, where they are stored. For data held by Google, use the controls above or contact Google. For anything else, email us.</p>
