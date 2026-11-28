@@ -91,6 +91,7 @@ async function start() {
 
     const view = new google.picker.DocsView(google.picker.ViewId.SPREADSHEETS)
       .setMode(google.picker.DocsViewMode.LIST)
+      .setMimeTypes("application/vnd.google-apps.spreadsheet") // real Google Sheets only; the Sheets API can't write to .xlsx/.csv files
       .setIncludeFolders(false)
       .setSelectFolderEnabled(false);
     if (fileId) view.setFileIds(fileId);
