@@ -82,7 +82,8 @@ async function start() {
   $("msg").className = "";
   $("title").textContent = "Opening Google Drive…";
   try {
-    if (!ALLOWED_EXTENSIONS.includes(ext)) throw new Error("Open this from the Rowfill extension.");
+    if (!ext) throw new Error("This page works only when Rowfill opens it. In Rowfill's side panel, press Choose a spreadsheet.");
+    if (!ALLOWED_EXTENSIONS.includes(ext)) throw new Error(`This Rowfill build (${ext}) isn't allowed to use this page.`);
     const [{ token }] = await Promise.all([
       send({ type: "PICKER_TOKEN" }),
       loadScript("https://apis.google.com/js/api.js").then(() => new Promise((r) => gapi.load("picker", r))),
