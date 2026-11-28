@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Rowfill · Choose a spreadsheet</title>
+<style>
+  :root { --bg: oklch(0.985 0.004 160); --ink: oklch(0.24 0.02 170); --muted: oklch(0.52 0.018 170); --accent: oklch(0.57 0.14 155); --line: oklch(0.905 0.009 160); --bad: oklch(0.56 0.17 25); color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --bg: oklch(0.175 0.012 170); --ink: oklch(0.94 0.01 160); --muted: oklch(0.7 0.015 165); --accent: oklch(0.73 0.15 155); --line: oklch(0.31 0.014 170); --bad: oklch(0.72 0.15 25); color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; display: grid; place-items: center; padding: 24px 16px; }
+  .box { display: grid; gap: 14px; justify-items: center; text-align: center; max-width: 380px; }
+  .logo { width: 40px; height: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 5px; border-radius: 10px; background: var(--accent); }
+  .logo i { border-radius: 3px; background: rgb(255 255 255 / 0.42); }
+  .logo i:last-child { background: #fff; }
+  h1 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -0.01em; }
+  p { margin: 0; color: var(--muted); }
+  .err { color: var(--bad); }
+  button { font: 600 13.5px/1 inherit; font-family: inherit; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <h1 id="title">Opening Google Drive…</h1>
+  <p id="msg">Choose the spreadsheet Rowfill should fill. Rowfill gets access to that file only.</p>
+  <div class="row" id="actions" hidden>
+    <button class="primary" id="retry">Try again</button>
+    <button id="close">Close</button>
+  </div>
+</div>
+<script>
+// Fill these in from your Google Cloud project (see SETUP.md). The API key is
+// public by design; restrict it to this page's address in Google Cloud.
+const API_KEY = "AIzaSyCEFHsX6eDsvXvb4DuZQbP_aPN3qAKw12k";
+const APP_ID = "555702066456";
+// Rowfill builds allowed to use this page: the unpacked dev build and the Web Store build.
+const ALLOWED_EXTENSIONS = ["jiaahnidbmebkeeaoiaobampcfegegdi" /* dev */, "REPLACE_WITH_WEB_STORE_ID"];
+
+const params = new URLSearchParams(location.search);
+const ext = params.get("ext") || "";
+const fileId = params.get("file") || "";
+const $ = (id) => document.getElementById(id);
+
+function fail(title, msg) {
+  $("title").textContent = title;
+  $("msg").textContent = msg;
+  $("msg").className = "err";
+  $("actions").hidden = false;
+}
+
+function send(msg) {
+  return new Promise((resolve, reject) => {
+    if (!window.chrome || !chrome.runtime || !chrome.runtime.sendMessage) {
+      return reject(new Error("Open this from the Rowfill extension in Chrome."));
+    }
+    chrome.runtime.sendMessage(ext, msg, (res) => {
+      if (chrome.runtime.lastError) reject(new Error(chrome.runtime.lastError.message));
+      else if (!res || !res.ok) reject(new Error((res && res.error) || "Rowfill didn't answer."));
+      else resolve(res);
+    });
+  });
+}
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = () => reject(new Error("Couldn't reach Google. Check your connection."));
+    document.head.appendChild(s);
+  });
+}
+
+async function start() {
+  $("actions").hidden = true;
+  $("msg").className = "";
+  $("title").textContent = "Opening Google Drive…";
+  try {
+    if (!ALLOWED_EXTENSIONS.includes(ext)) throw new Error("Open this from the Rowfill extension.");
+    const [{ token }] = await Promise.all([
+      send({ type: "PICKER_TOKEN" }),
+      loadScript("https://apis.google.com/js/api.js").then(() => new Promise((r) => gapi.load("picker", r))),
+    ]);
+
+    const view = new google.picker.DocsView(google.picker.ViewId.SPREADSHEETS)
+      .setMode(google.picker.DocsViewMode.LIST)
+      .setIncludeFolders(true)
+      .setSelectFolderEnabled(false);
+    if (fileId) view.setFileIds(fileId);
+
+    const picker = new google.picker.PickerBuilder()
+      .setAppId(APP_ID)
+      .setDeveloperKey(API_KEY)
+      .setOAuthToken(token)
+      .addView(view)
+      .setTitle(fileId ? "Confirm this spreadsheet for Rowfill" : "Choose a spreadsheet for Rowfill")
+      .setSize(Math.min(window.innerWidth - 20, 1051), Math.min(window.innerHeight - 20, 650))
+      .setCallback(async (data) => {
+        const action = data[google.picker.Response.ACTION];
+        if (action === google.picker.Action.PICKED) {
+          const doc = data[google.picker.Response.DOCUMENTS][0];
+          $("title").textContent = "Connecting…";
+          try {
+            await send({ type: "PICKER_RESULT", id: doc[google.picker.Document.ID], name: doc[google.picker.Document.NAME] });
+            $("title").textContent = "Done";
+            $("msg").textContent = "You can close this window.";
+          } catch (err) {
+            fail("Couldn't connect the sheet", err.message);
+          }
+        } else if (action === google.picker.Action.CANCEL) {
+          send({ type: "PICKER_CANCEL" }).catch(() => window.close());
+        }
+      })
+      .build();
+    picker.setVisible(true);
+    $("title").textContent = "Choose a spreadsheet";
+  } catch (err) {
+    fail("Couldn't open Google Drive", err.message);
+  }
+}
+
+$("retry").onclick = start;
+$("close").onclick = () => send({ type: "PICKER_CANCEL" }).catch(() => window.close());
+start();
+</script>
+</body>
+</html>
