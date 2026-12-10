@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A question for you · Remember When</title>
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<main>
+  <p class="kicker">a question for you</p>
+  <h1>Someone in your family wants to hear a story</h1>
+  <div class="card" id="card" hidden>
+    <p class="from" id="from"></p>
+    <p class="q" id="q"></p>
+  </div>
+  <p>Answer it in Remember When: tap the microphone and tell it in your own voice, or write a few lines. Only the person who asked sees your answer when you send it back.</p>
+  <a class="btn primary" id="open" href="#">Answer in Remember When</a>
+  <a class="btn ghost" id="play" href="https://play.google.com/store/apps/details?id=com.mikao.rememberwhen">Get the app on Google Play</a>
+  <p class="note">If you install the app first, the question will be waiting for you when you open it.</p>
+</main>
+<script>
+(function () {
+  var PKG = "com.mikao.rememberwhen";
+  var PLAY = "https://play.google.com/store/apps/details?id=" + PKG;
+  var data = (location.hash || "").replace(/^#/, "").trim();
+  if (!/^[A-Za-z0-9_-]{8,4000}$/.test(data)) data = "";
+  var play = data ? PLAY + "&referrer=" + encodeURIComponent("q=" + data) : PLAY;
+  document.getElementById("play").href = play;
+  var open = document.getElementById("open");
+  if (!data) { open.hidden = true; return; }
+  try {
+    var b = data.replace(/-/g, "+").replace(/_/g, "/");
+    while (b.length % 4) b += "=";
+    var bytes = Uint8Array.from(atob(b), function (c) { return c.charCodeAt(0); });
+    var o = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+    if (o && o.v === 1 && o.q) {
+      var from = String(o.f || "").slice(0, 40), rel = String(o.r || "").slice(0, 40);
+      document.getElementById("from").textContent = from ? ("From " + from + (rel ? " (" + rel + ")" : "")) : "";
+      var q = document.getElementById("q");
+      q.textContent = String(o.q).slice(0, 300);
+      if (/[؀-ۿ]/.test(q.textContent)) q.className = "q ur";
+      document.getElementById("card").hidden = false;
+    }
+  } catch (e) {}
+  var intent = "intent://q?d=" + data + "#Intent;scheme=rememberwhen;package=" + PKG +
+    ";S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
+  var android = /Android/i.test(navigator.userAgent);
+  open.href = android ? intent : play;
+  if (android) setTimeout(function () { location.href = intent; }, 400);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Join the family circle · Remember When</title>
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<main>
+  <p class="kicker">you're invited</p>
+  <h1>Join your family's circle</h1>
+  <p>Your family keeps its stories in Remember When: old memories, photos and voices. In the circle you can listen to them, send a heart, and answer back. Joining is free.</p>
+  <div class="card" id="card" hidden>
+    <p class="from">Your invite code</p>
+    <p class="code" id="code"></p>
+  </div>
+  <a class="btn primary" id="open" href="#">Join in Remember When</a>
+  <a class="btn ghost" id="play" href="https://play.google.com/store/apps/details?id=com.mikao.rememberwhen">Get the app on Google Play</a>
+  <p class="note">New to the app? Install it from Google Play and the invite opens when you start it. If it doesn't, choose "I have an invite code" in the app and type the code above.</p>
+</main>
+<script>
+(function () {
+  var PKG = "com.mikao.rememberwhen";
+  var PLAY = "https://play.google.com/store/apps/details?id=" + PKG;
+  var code = (location.hash || "").replace(/^#/, "").trim().toUpperCase();
+  if (!/^[A-Z0-9]{6,16}$/.test(code)) code = "";
+  var play = code ? PLAY + "&referrer=" + encodeURIComponent("circle=" + code) : PLAY;
+  document.getElementById("play").href = play;
+  var open = document.getElementById("open");
+  if (!code) { open.hidden = true; return; }
+  document.getElementById("code").textContent = code;
+  document.getElementById("card").hidden = false;
+  var intent = "intent://join?c=" + code + "#Intent;scheme=rememberwhen;package=" + PKG +
+    ";S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
+  var android = /Android/i.test(navigator.userAgent);
+  open.href = android ? intent : play;
+  if (android) setTimeout(function () { location.href = intent; }, 400);
+})();
+</script>
+</body>
+</html>
