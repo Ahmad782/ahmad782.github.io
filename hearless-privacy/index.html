@@ -29,12 +29,12 @@
 <body>
 <main>
 <h1>HearLess Privacy Policy</h1>
-<p class="date">Effective date: November 15, 2026</p>
+<p class="date">Effective date: December 18, 2026</p>
 
-<p>This policy covers <strong>HearLess: Voice to Text</strong> (package <code>com.mikao.hearless</code>), an Android app published by <strong>Mikao</strong>. HearLess turns voice messages and audio recordings into text. It adds app-specific detail to the <a href="https://ahmad782.github.io/privacy/">Mikao Apps Privacy Policy</a>, which also applies.</p>
+<p>This policy covers <strong>HearLess: Voice to Text</strong> (package <code>com.mikao.hearless</code>), an Android app published by <strong>Mikao</strong>. HearLess turns voice messages, recordings and the sound of videos into text. It adds app-specific detail to the <a href="https://ahmad782.github.io/privacy/">Mikao Apps Privacy Policy</a>, which also applies.</p>
 
 <div class="card">
-<strong>The short version:</strong> with online transcription on (the default), each voice note is sent securely to our transcription service, written down by a large speech model and sent straight back. We do not keep the audio or the text, and our speech providers do not use it to train AI. Switch online transcription off and speech recognition happens only on your phone. Transcripts are stored only on your phone, and the app has no accounts. The app is free and shows ads from Google AdMob, which collects limited device and usage data. Unless you switch it off, the app also sends anonymous usage counts to Google Analytics. Neither ever receives your audio or transcripts.
+<strong>The short version:</strong> with online transcription on (the default), each voice note is sent securely to our transcription service, written down by a large speech model and sent straight back. We do not keep the audio or the text, and our speech providers do not use it to train AI. Switch online transcription off and speech recognition happens only on your phone. Transcripts are stored only on your phone, and the app has no accounts. The free version shows ads from Google AdMob, which collects limited device and usage data; HearLess Pro has no ads. Unless you switch it off, the app also sends anonymous usage counts to Google Analytics. Neither ever receives your audio or transcripts.
 </div>
 
 <h2 id="who">Who we are</h2>
@@ -43,15 +43,19 @@
 <h2 id="audio">Your audio and transcripts</h2>
 <ul>
 <li><strong>Online transcription (on by default).</strong> When you tap Transcribe, HearLess sends the audio, in pieces of up to 30 seconds, over an encrypted connection to the HearLess transcription service (a Cloudflare Worker run by us). The service passes it to a speech provider, <a href="https://groq.com/privacy-policy/">Groq</a> or <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Workers AI</a>, which runs OpenAI's Whisper model and returns the text. The audio and the text are held only in memory for that request: our service does not store or log them, and the providers process them only to produce the transcript, not to train AI. The app asks you before the first time it does this.</li>
-<li><strong>Backup: your phone's speech service.</strong> If the HearLess service cannot be reached or fails, on Android 13 and newer the app can hand the audio to the speech recogniser built into your phone (on most phones Speech Services by Google, the one behind keyboard voice typing), which needs the internet for Urdu and sends the audio to Google under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. This only happens while online transcription is switched on.</li>
-<li><strong>What the service keeps.</strong> Only a count of how many seconds of audio each installation used today, under a random installation ID created by the app (not linked to your name, phone number or advertising ID), so that free daily limits can be applied. These counts are kept for up to 30 days.</li>
+<li><strong>Summaries (only when you ask).</strong> When you tap Summarise, the text of that note (not the audio) is sent over an encrypted connection to the HearLess service, which passes it to a language model run by Groq or Cloudflare Workers AI and returns the key points, dates and amounts. The text and the summary are held only in memory for that request, not stored or logged by us and not used to train AI. The summary is saved on your phone with the note.</li>
+<li><strong>Recording in the app.</strong> If you record your own voice, the microphone is on only while the recording screen is open and recording; it pauses when you leave the app. The recording is saved in the app's private storage and handled like any other voice note.</li>
+<li><strong>Videos.</strong> If you choose a video, HearLess takes only its sound. The picture is never copied or sent.</li>
+<li><strong>HearLess Pro.</strong> For Pro subscribers the service may pass audio to <a href="https://ai.google.dev/gemini-api/terms">Google's Gemini API</a> (paid service, where Google does not use the content to improve its products) as a further speech provider, under the same rules.</li>
+<li><strong>Backup: your phone's speech service.</strong> If the HearLess service cannot be reached or fails, on Android 13 and newer the app can hand the audio to the speech recogniser built into your phone (on most phones Speech Services by Google, the one behind keyboard voice typing), which needs the internet for Urdu and sends the audio to Google under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. This only happens while online transcription is switched on and the backup is allowed under Languages. Android requires the microphone permission for apps to use its speech service, so turning the backup on asks for it; the microphone is not turned on for this.</li>
+<li><strong>What the service keeps.</strong> Only a count of how many seconds of audio and how many summaries each installation used today, under a random installation ID created by the app (not linked to your name, phone number or advertising ID), or for Pro under a code derived from the purchase, so that daily limits can be applied. These counts are kept for up to 30 days.</li>
 <li><strong>Fully on your device, if you prefer.</strong> Switch off <em>Online transcription</em> under Languages (or on the screen before you transcribe) and HearLess converts speech to text with a speech model stored on your phone; no audio or text is sent anywhere for this. Without an internet connection the phone does the work automatically. Live capture always runs on the phone.</li>
 <li><strong>A private copy.</strong> HearLess copies the audio you give it into its own private storage so that it can transcribe it and let you replay it next to the text. Other apps cannot read this copy. The original file in the app it came from is not changed.</li>
 <li><strong>Stored only on your phone.</strong> Transcripts, any edits you make, Roman Urdu conversions and English translations are kept in the app's private storage. They are excluded from Android cloud backup and device-to-device transfer.</li>
 <li><strong>You are in control.</strong> You can delete a single transcript, only its audio copy, all audio copies, or everything, from inside the app. Uninstalling the app removes all of it.</li>
-<li><strong>Sharing is your action.</strong> Text leaves the app only when you tap Copy or Share and choose where it goes.</li>
+<li><strong>Sharing is your action.</strong> Text leaves the app only when you tap Copy or Share, or save it as a PDF, text or subtitle file, and choose where it goes.</li>
 </ul>
-<p>Voice messages often contain other people's voices and personal details. HearLess does not access your messaging apps: it only receives the specific files you choose to share with it or pick yourself.</p>
+<p>Voice messages often contain other people's voices and personal details. HearLess does not access your messaging apps: it only receives the specific files you choose to share with it or pick yourself, and what you record in it.</p>
 
 <h2 id="live">Live capture (optional)</h2>
 <p>Live capture writes down audio as it plays in other apps. It is off until you start it, and Android asks you to confirm every time before capture begins and shows an indicator while it is on.</p>
@@ -67,10 +71,13 @@
 <p>At launch the app also fetches a small list of available speech models from <code>ahmad782.github.io</code>. That request contains no personal details.</p>
 <p>The app includes one speech model. If you choose to download a larger one, the file is fetched from Hugging Face (huggingface.co) over an encrypted connection and checked against a known checksum before use. This request contains no audio, transcripts or personal details; as with any download, the server sees your IP address. See the <a href="https://huggingface.co/privacy">Hugging Face privacy policy</a>.</p>
 
+<h2 id="pro">HearLess Pro and payments</h2>
+<p>HearLess Pro is a monthly subscription sold through Google Play. Google handles the payment; we never see your card or bank details. The app stores the purchase receipt from Google Play on your phone and, while Pro is active, sends it with online requests so that the service can check that it is genuine and apply the Pro limits. The service does not store the receipt. You can cancel at any time under Subscriptions in Google Play; see the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> for how Google handles purchases.</p>
+
 <h2 id="analytics">Usage statistics</h2>
 <p>To learn which features are used and how quickly phones process audio, HearLess sends anonymous usage counts to Google Analytics for Firebase. These are tied to a random app-instance ID, not to your name or account, and include:</p>
 <ul>
-<li>which screens are opened and which buttons are used (for example copy, share, Roman Urdu);</li>
+<li>which screens are opened and which buttons are used (for example copy, share, summary, Roman Urdu);</li>
 <li>the spoken language and speech model chosen;</li>
 <li>how long a recording was, how long it took to process, and whether it succeeded;</li>
 <li>model downloads and Live capture sessions started or saved (not which apps were captured);</li>
@@ -82,7 +89,7 @@
 <p>When the app starts it asks Google Play whether a newer version is available, using Play's in-app update service. No personal data is sent by HearLess for this.</p>
 
 <h2 id="ads">Advertising</h2>
-<p>HearLess shows banner ads through Google AdMob. To show, limit and measure ads and to prevent fraud, Google may collect:</p>
+<p>The free version of HearLess shows ads through Google AdMob. To show, limit and measure ads and to prevent fraud, Google may collect:</p>
 <div class="scroll"><table>
 <tr><th>Data</th><th>Purpose</th></tr>
 <tr><td>Advertising ID and app set ID</td><td>Advertising, analytics, fraud prevention</td></tr>
@@ -102,12 +109,12 @@
 <li><strong>Internet and network state:</strong> online transcription, optional model downloads, update checks, usage statistics and ads.</li>
 <li><strong>Notifications:</strong> progress of a transcription or download, and a notice when a transcript is ready. Optional.</li>
 <li><strong>Foreground service:</strong> lets a long transcription or download finish while the app is not on screen, and keeps Live capture running while you use it.</li>
-<li><strong>Record audio:</strong> requested only if you start Live capture. Android requires this permission for capturing audio played by other apps. HearLess does not listen through the microphone.</li>
+<li><strong>Record audio:</strong> requested only if you record in the app, start Live capture or turn on the phone speech backup. Recording is the only one that uses the microphone; Android requires the same permission for the other two.</li>
 </ul>
 <p>HearLess does not request contacts, location, storage or accessibility permissions.</p>
 
 <h2 id="sharing">Sharing and selling</h2>
-<p>Audio sent for online transcription is processed by our speech providers (Groq, Cloudflare) on our behalf and for no other purpose (or, as a backup, by your phone's own speech service, see above); we never sell or share it for advertising, and transcripts are stored only on your phone. We do not sell personal information for money. Data collected by Google AdMob for advertising may count as "sharing" or "selling" under some US state laws; you can opt out through the ad privacy options described above.</p>
+<p>Audio sent for online transcription and text sent for a summary are processed by our providers (Groq, Cloudflare and, for Pro, Google Gemini) on our behalf and for no other purpose (or, as a backup, by your phone's own speech service, see above); we never sell or share it for advertising, and transcripts are stored only on your phone. We do not sell personal information for money. Data collected by Google AdMob for advertising may count as "sharing" or "selling" under some US state laws; you can opt out through the ad privacy options described above.</p>
 
 <h2 id="rights">Your rights</h2>
 <p>Depending on where you live, you may have the right to access, correct, delete or restrict the use of your personal data, to object, to withdraw consent, and to complain to a data protection authority. Because we do not keep your audio or transcripts on our servers, you exercise these rights over them directly in the app, where they are stored. For data held by Google, use the controls above or contact Google. For anything else, email us.</p>
