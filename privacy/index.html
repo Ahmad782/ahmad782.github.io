@@ -189,13 +189,17 @@
 </ul>
 
 <h3 id="lighthouse-lane">Lighthouse Lane: Merge &amp; Fix</h3>
-<p>Lighthouse Lane is an offline merge puzzle game with no account or sign-in.</p>
+<p>Lighthouse Lane is a merge puzzle game for phones and Windows PCs. It plays offline and needs no account or sign-in. Only the optional Friends part and Move progress, described below, use our server.</p>
 <ul>
-<li><strong>Stored on your phone:</strong> your board, coins, stars, energy, Storm Nights progress and settings stay in the App's private storage. They are not backed up to the cloud; uninstalling the App removes them.</li>
-<li><strong>Ads (free version, optional):</strong> the only ads are videos you choose to watch for extra energy, from Google AdMob. AdMob collects the advertising ID, IP address and device and ad interaction data described in the table above. In the EEA, UK and Switzerland you are asked for consent first, and you can change it under Menu &gt; Energy &amp; Pro &gt; Ad privacy choices. Pro players see no ads.</li>
+<li><strong>Stored on your phone:</strong> your board, coins, stars, energy, Storm Nights progress and settings stay in the App's private storage. They are not backed up to the cloud; uninstalling the App removes them from the device.</li>
+<li><strong>Friends (optional, only after you make a friends profile):</strong> you choose a nickname and a drawn picture; we never ask for your real name, email or phone number, and please do not use your real name. Our server (a Cloudflare Worker with a Neon database, encrypted in transit and at rest) stores the nickname, picture, a random player ID, your friend code, how far your lane and Storm Nights are, your friend list, gifts, challenges and visits. Only people you accepted as friends see your lane, and they need your code to ask you. A profile that is not used for 400 days is deleted.</li>
+<li><strong>Chat with friends:</strong> messages go only to the friend you write to and are deleted from the server after 30 days, or at once when you stop being friends. You can block or report a player; a report is kept for up to 90 days.</li>
+<li><strong>Move progress (optional):</strong> when you move your game to another device with a code, the App encrypts your progress with that code before sending it. We cannot read it, and it is deleted after one day.</li>
+<li><strong>Abuse protection:</strong> the server keeps a one-way salted hash of your IP address for about 10 minutes to limit the number of calls. The address itself is not stored in our database.</li>
+<li><strong>Ads (phone version, optional):</strong> the only ads are videos you choose to watch for extra energy, from Google AdMob. AdMob collects the advertising ID, IP address and device and ad interaction data described in the table above. In the EEA, UK and Switzerland you are asked for consent first, and you can change it under Menu &gt; Energy &amp; Pro &gt; Ad privacy choices. Pro players see no ads.</li>
 <li><strong>Purchases:</strong> Lighthouse Pro and energy packs are bought through Google Play. Pro can also be turned on with an <a href="#unlock-codes">unlock code</a>, as described under Purchases above.</li>
-<li><strong>No analytics:</strong> the App does not send gameplay analytics.</li>
-<li><strong>Deleting your data:</strong> uninstall the App to remove everything on the phone. We hold no other data about you.</li>
+<li><strong>No analytics:</strong> the App does not send gameplay analytics. The Windows version shows no outside ads; it asks our server only for friends data and for a new version of the game.</li>
+<li><strong>Deleting your data:</strong> uninstall the App to remove everything on the device. To delete your friends profile with its messages, gifts and challenges from our server, open Friends &gt; my profile &gt; Delete in the App. If you no longer have the App, send us your friend code by email and we delete it for you.</li>
 </ul>
 
 <h3 id="rememberwhen">Remember When</h3>
